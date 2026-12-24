@@ -1,0 +1,52 @@
+{% if product %}
+<div class="leasing" {{ block.shopify_attributes }}
+  data-rate="{{ block.settings.interest_rate | escape }}"  data-currency="{{ cart.currency.iso_code }}"
+  data-locale="{{ request.locale.iso_code }}"
+  data-variant="{{ product.selected_or_first_available_variant.id }}">
+
+  <h3>Leasing calculator</h3>
+  <p>Price: <strong class="leasing-price"></strong></p>
+
+  {% assign fields = "deposit,remaining,months" | split: "," %}
+  {% for name in fields %}
+    {% case name %}
+      {% when "deposit" %}{% assign label = "Deposit" %}{% assign min = 0 %}{% assign max = block.settings.max_deposit %}{% assign start = 0 %}
+      {% when "remaining" %}{% assign label = "Remaining balance" %}{% assign min = 0 %}{% assign max = block.settings.max_remaining %}{% assign start = 0 %}
+      {% else %}{% assign label = "Months" %}{% assign min = 6 %}{% assign max = block.settings.max_months %}{% assign start = max %}
+    {% endcase %}
+    <fieldset data-field="{{ name }}">
+      <legend>{{ label }} (max {{ max }})</legend>
+      <input type="range" min="{{ min }}" max="{{ max }}" value="{{ start }}" step="1" aria-label="{{ label }}">
+      <input type="number" min="{{ min }}" max="{{ max }}" value="{{ start }}" step="1" aria-label="{{ label }}">
+    </fieldset>
+  {% endfor %}
+
+  <p>Monthly rate: <strong class="leasing-result" aria-live="polite"></strong></p>
+
+  <script type="application/json" class="leasing-prices">
+    { {% for v in product.variants %}"{{ v.id }}": {{ v.price }}{% unless forloop.last %},{% endunless %}{% endfor %} }
+  </script>
+</div>
+
+<style>
+  .leasing { max-width: 480px; padding: 1.5rem; border: 1px solid #8886; border-radius: 8px; }
+  .leasing fieldset { display: flex; gap: 1rem; border: 0; padding: 0; margin: 0 0 1rem; }
+  .leasing input[type="range"] { flex: 1; }
+  .leasing input[type="number"] { width: 6rem; }
+</style>
+
+<script src="{{ 'leasing-calculator.js' | asset_url }}" defer></script>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Leasing Calculator",
+  "target": "section",
+  "enabled_on": { "templates": ["product"] },
+  "settings": [
+    { "type": "text", "id": "interest_rate", "label": "Interest rate (decimal, e.g. 0.0803)", "default": "0.0803" },    { "type": "range", "id": "max_months", "label": "Maximum months", "min": 12, "max": 84, "step": 6, "default": 48 },
+    { "type": "number", "id": "max_remaining", "label": "Maximum remaining balance", "default": 3000 },
+    { "type": "number", "id": "max_deposit", "label": "Maximum deposit", "default": 1500 }
+  ]
+}
+{% endschema %}
