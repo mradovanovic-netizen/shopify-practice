@@ -243,5 +243,10 @@
         "color2": "#DFDFDF"
       }
     }
+  },
+  "platform_customizations": {
+    "custom_css": [
+      ".product-badges__badge {display: none !important;}"
+    ]
   }
 }

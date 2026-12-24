@@ -12,6 +12,12 @@
     "main": {
       "type": "product-information",
       "blocks": {
+        "product_badge_ebHwyL": {
+          "type": "product-badge",
+          "name": "Metafield badge",
+          "settings": {},
+          "blocks": {}
+        },
         "leasing_calculator_leasing_calculator_dYmFRC": {
           "type": "shopify://apps/leasing-calculator/blocks/leasing-calculator/01a2a251-f555-710c-88d9-b519fff218ac",
           "settings": {
@@ -332,6 +338,7 @@
         }
       },
       "block_order": [
+        "product_badge_ebHwyL",
         "leasing_calculator_leasing_calculator_dYmFRC",
         "disclosures_g9mWze"
       ],

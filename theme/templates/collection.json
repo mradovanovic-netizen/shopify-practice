@@ -142,6 +142,12 @@
             "padding-inline-end": 0
           },
           "blocks": {
+            "product_badge_CrHqca": {
+              "type": "product-badge",
+              "name": "Metafield badge",
+              "settings": {},
+              "blocks": {}
+            },
             "swatches_RzBTt6": {
               "type": "swatches",
               "name": "t:names.swatches",
@@ -221,6 +227,7 @@
             }
           },
           "block_order": [
+            "product_badge_CrHqca",
             "swatches_RzBTt6",
             "card-gallery",
             "product_title_4nY4eT",

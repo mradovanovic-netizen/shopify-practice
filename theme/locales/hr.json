@@ -8,6 +8,12 @@
  * ------------------------------------------------------------
  */
 {
+  "product_badges": {
+    "new": "Novo",
+    "bestseller": "Najprodavanije",
+    "limited_edition": "Ograničeno izdanje",
+    "sale": "Sniženje"
+  },
   "blocks": {
     "load_video": "Učitaj videozapis: {{ description }}",
     "sold_out": "Rasprodano",

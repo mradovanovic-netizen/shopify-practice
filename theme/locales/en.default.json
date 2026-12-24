@@ -8,6 +8,12 @@
  * ------------------------------------------------------------
  */
 {
+   "product_badges": {
+    "new": "New",
+    "bestseller": "Bestseller",
+    "limited_edition": "Limited edition",
+    "sale": "Sale"
+  },
   "accessibility": {
     "account": "Account",
     "active_filters": "Active filters:",

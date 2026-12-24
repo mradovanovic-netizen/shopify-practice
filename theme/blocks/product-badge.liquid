@@ -1,0 +1,38 @@
+{% liquid
+  assign value = closest.product.metafields.custom.badge.value | strip
+  assign style = value | handleize
+  case style
+    when 'new'
+      assign label = 'product_badges.new' | t
+    when 'bestseller'
+      assign label = 'product_badges.bestseller' | t
+    when 'limited-edition'
+      assign label = 'product_badges.limited_edition' | t
+    when 'sale'
+      assign label = 'product_badges.sale' | t
+    else
+      assign style = 'neutral'
+      assign label = value
+  endcase
+%}
+
+{% if value != blank %}
+  <span class="product-badge product-badge--{{ style }}" {{ block.shopify_attributes }}>{{ label | escape }}</span>
+{% endif %}
+
+{% stylesheet %}
+  .product-badge { display: inline-block; align-self: flex-start; width: fit-content; max-width: 100%;
+    padding: 0.25rem 0.75rem; border-radius: 4px; font-size: 0.875rem; font-weight: 600; color: #fff; }
+  .product-badge--new { background: #1d4ed8; }
+  .product-badge--bestseller { background: #92400e; }
+  .product-badge--limited-edition { background: #6b21a8; }
+  .product-badge--sale { background: #b91c1c; }
+  .product-badge--neutral { background: #4b5563; }
+  @media (max-width: 749px) {
+    .product-badge { padding: 0.2rem 0.5rem; font-size: 0.75rem; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{ "name": "Metafield badge", "tag": null, "presets": [{ "name": "Metafield badge" }] }
+{% endschema %}
