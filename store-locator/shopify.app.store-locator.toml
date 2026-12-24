@@ -1,0 +1,24 @@
+# Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
+
+client_id = "62faee3e39059d6bb3cf29c1f4d79117"
+application_url = "https://milica-store-locator.onrender.com"
+embedded = true
+name = "store-locator"
+
+[access_scopes]
+# Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
+scopes = "read_locations,write_metaobject_definitions,write_metaobjects,write_products,write_app_proxy"
+
+[auth]
+redirect_urls = [ "https://milica-store-locator.onrender.com/auth/callback" ]
+
+[webhooks]
+api_version = "2027-01"
+
+[build]
+automatically_update_urls_on_dev = false
+
+[app_proxy]
+url = "https://milica-store-locator.onrender.com/proxy/locations"
+subpath = "store-locator"
+prefix = "apps"
