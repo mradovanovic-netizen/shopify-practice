@@ -8,6 +8,12 @@
  * ------------------------------------------------------------
  */
 {
+  "product_badges": {
+    "new": "New",
+    "bestseller": "Bestseller",
+    "limited_edition": "Limited edition",
+    "sale": "Sale"
+  },
   "categories": {
     "banners": "Banners",
     // Category for fundamental content blocks (text, images, buttons)
